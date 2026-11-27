@@ -1,0 +1,861 @@
+{
+  "schema": "radar-xlh.storyboard.v2",
+  "titolo": "RADAR XLH",
+  "lingua": "it-IT",
+  "manche": [
+    {
+      "id": "M1",
+      "titolo": "Il sospetto che nasce dall’andatura",
+      "obiettivo": "Riconosci il sospetto di rachitismo ipofosfatemico, interpreta il fosfato per età e invia un quesito motivato.",
+      "paziente": {
+        "nome": "Tommaso",
+        "eta": 5,
+        "sesso": "maschile",
+        "fase": "Pediatria",
+        "origine": "Simulazione basata sulle fonti pediatriche"
+      },
+      "dilemmi": [
+        {
+          "id": "D01",
+          "titolo": "Il passo che è cambiato",
+          "domanda": "Quale passo scegli alla visita pediatrica?",
+          "input": {
+            "testo": "Tommaso, 5 anni, non ha una diagnosi di XLH. Alle ultime visite è sceso di percentile per la statura. Il padre segnala che le gambe si incurvano sempre di più e che il bambino si stanca durante il gioco.",
+            "immagine": "immagini/D01_INPUT.webp",
+            "descrizione": "Studio pediatrico italiano con stadiometro. Tommaso cammina verso il padre; gambe appena incurvate, andatura naturale e rispettosa. Il pediatra osserva una scheda di crescita.",
+            "dati": []
+          },
+          "output": [
+            {
+              "id": "D01-A",
+              "testo": "Programmare un controllo auxologico e osservare per ora l’andatura.",
+              "immagine": "immagini/D01_A.webp",
+              "descrizione": "Dal medesimo tavolo il pediatra ripone la scheda clinica e prepara il solo calendario del prossimo controllo."
+            },
+            {
+              "id": "D01-B",
+              "testo": "Valutare insieme crescita e andatura e avviare l’inquadramento di un possibile rachitismo.",
+              "immagine": "immagini/D01_B.webp",
+              "descrizione": "Dallo stesso tavolo il pediatra accosta una curva di crescita a una scheda su postura e arti inferiori e propone l’inquadramento al padre."
+            }
+          ],
+          "motivazione": {
+            "domanda": "Quali due cambiamenti nel tempo fanno salire il sospetto?",
+            "facoltativa": true,
+            "limite_caratteri": 300
+          },
+          "dopo_conferma": {
+            "tipo": "scenario",
+            "id": "D02"
+          }
+        },
+        {
+          "id": "D02",
+          "titolo": "L’esame che manca",
+          "domanda": "Quale integrazione orienta meglio l’inquadramento?",
+          "input": {
+            "testo": "Alla valutazione ci sono segni compatibili con rachitismo. Sul primo foglio sono riportati calcio e 25(OH)D. La fosfatemia non è stata misurata.",
+            "immagine": "immagini/D02_INPUT.webp",
+            "descrizione": "Pediatra e padre guardano un foglio di laboratorio con due righe astratte. Tommaso disegna seduto accanto a loro.",
+            "dati": []
+          },
+          "output": [
+            {
+              "id": "D02-A",
+              "testo": "Richiedere fosfatemia e gli altri parametri del bilancio minerale, inclusa ALP.",
+              "immagine": "immagini/D02_A.webp",
+              "descrizione": "Il pediatra aggiunge al primo referto una richiesta distinta con più righe e una piccola provetta disegnata."
+            },
+            {
+              "id": "D02-B",
+              "testo": "Ripetere calcemia e 25(OH)D e decidere il resto sulla base della loro variazione.",
+              "immagine": "immagini/D02_B.webp",
+              "descrizione": "Il pediatra duplica il foglio originale e lo affianca a un secondo foglio con due righe uguali."
+            }
+          ],
+          "motivazione": null,
+          "dopo_conferma": {
+            "tipo": "scenario",
+            "id": "D03"
+          }
+        },
+        {
+          "id": "D03",
+          "titolo": "Il range giusto",
+          "domanda": "Quale riferimento usi per interpretarlo?",
+          "input": {
+            "testo": "Il laboratorio restituisce la fosfatemia. Il risultato rientra nell’intervallo adulto mostrato dal sistema, ma è sotto il limite riportato dal laboratorio per i bambini dell’età di Tommaso.",
+            "immagine": "immagini/D03_INPUT.webp",
+            "descrizione": "Visuale sopra la spalla in studio. Padre e pediatra osservano un unico valore rappresentato da un pallino e due righelli astratti, senza numeri.",
+            "dati": []
+          },
+          "output": [
+            {
+              "id": "D03-A",
+              "testo": "L’intervallo adulto, poiché è quello preimpostato nel sistema.",
+              "immagine": "immagini/D03_A.webp",
+              "descrizione": "Sul tavolo il pediatra mette in primo piano la fascia con una sagoma adulta usata come riferimento."
+            },
+            {
+              "id": "D03-B",
+              "testo": "Il riferimento pediatrico del laboratorio appropriato all’età di Tommaso.",
+              "immagine": "immagini/D03_B.webp",
+              "descrizione": "Sullo stesso tavolo mette in primo piano la fascia con una sagoma di bambino, lasciando le altre carte dove sono."
+            }
+          ],
+          "motivazione": null,
+          "dopo_conferma": {
+            "tipo": "scenario",
+            "id": "D04"
+          }
+        },
+        {
+          "id": "D04",
+          "titolo": "Il fosfato e il rene",
+          "domanda": "Quale lettura riporti allo specialista?",
+          "input": {
+            "testo": "L’ipofosfatemia pediatrica è confermata e la valutazione su sangue e urine indica un TmP/GFR ridotto per l’età.",
+            "immagine": "immagini/D04_INPUT.webp",
+            "descrizione": "Pediatra con Tommaso e padre. Su un vassoio referto affiancato da due icone astratte, provetta e campione urinario. Le icone restano semplici e sobrie.",
+            "dati": []
+          },
+          "output": [
+            {
+              "id": "D04-A",
+              "testo": "La combinazione suggerisce un riassorbimento renale di fosfato inappropriatamente basso.",
+              "immagine": "immagini/D04_A.webp",
+              "descrizione": "Il pediatra affianca due moduli e un segnalibro illustrato con il contorno semplice di un rene."
+            },
+            {
+              "id": "D04-B",
+              "testo": "La combinazione orienta principalmente verso un apporto alimentare insufficiente.",
+              "immagine": "immagini/D04_B.webp",
+              "descrizione": "Il pediatra affianca i medesimi moduli e un segnalibro con un piatto essenziale, stessa posa."
+            }
+          ],
+          "motivazione": null,
+          "dopo_conferma": {
+            "tipo": "scenario",
+            "id": "D05"
+          }
+        },
+        {
+          "id": "D05",
+          "titolo": "La storia da inviare",
+          "domanda": "Come concludi il passaggio?",
+          "input": {
+            "testo": "Il sospetto di rachitismo ipofosfatemico è motivato. Nessun familiare riferisce la stessa diagnosi. Il centro chiede un quesito clinico e i risultati raccolti.",
+            "immagine": "immagini/D05_INPUT.webp",
+            "descrizione": "Al tavolo il padre indica un piccolo schema familiare, Tommaso è al suo fianco. Al centro del tavolo un fascicolo e una busta clinica.",
+            "dati": []
+          },
+          "output": [
+            {
+              "id": "D05-A",
+              "testo": "Completi prima la ricostruzione familiare e lasci in sospeso l’invio.",
+              "immagine": "immagini/D05_A.webp",
+              "descrizione": "Il pediatra tiene il fascicolo chiuso e lavora solo sullo schema familiare, senza togliere la busta."
+            },
+            {
+              "id": "D05-B",
+              "testo": "Invii il sospetto motivato con crescita, segni clinici e profilo biochimico, riportando anche la familiarità riferita.",
+              "immagine": "immagini/D05_B.webp",
+              "descrizione": "Il pediatra apre il fascicolo con tre schede e inserisce anche lo schema familiare nella busta clinica."
+            }
+          ],
+          "motivazione": null,
+          "dopo_conferma": {
+            "tipo": "referto",
+            "id": "M1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "titolo": "Segnali nuovi in una XLH nota",
+      "obiettivo": "Collega manifestazioni dentali, dolore e variazioni della funzione al follow-up multidisciplinare.",
+      "paziente": {
+        "nome": "Elisa",
+        "eta": 10,
+        "sesso": "femminile",
+        "fase": "Pediatria",
+        "origine": "Simulazione basata sulle fonti pediatriche"
+      },
+      "dilemmi": [
+        {
+          "id": "D06",
+          "titolo": "Il dente fuori copione",
+          "domanda": "Quale significato attribuisci a questo episodio?",
+          "input": {
+            "testo": "Elisa, 10 anni, ha XLH confermata. Ha già avuto un ascesso dentale. L’odontoiatra conferma un nuovo ascesso in un dente senza carie evidente.",
+            "immagine": "immagini/D06_INPUT.webp",
+            "descrizione": "Elisa sulla poltrona odontoiatrica, luce morbida. Un odontoiatra mostra a lei e alla madre un modellino di dente integro, senza ferite.",
+            "dati": []
+          },
+          "output": [
+            {
+              "id": "D06-A",
+              "testo": "Lo consideri compatibile con la manifestazione dentale della XLH e lo registri nel decorso.",
+              "immagine": "immagini/D06_A.webp",
+              "descrizione": "Sul piano l’odontoiatra avvicina alla scheda dentale la storia condivisa di Elisa, con due voci illustrate."
+            },
+            {
+              "id": "D06-B",
+              "testo": "Lo consideri un problema odontoiatrico indipendente finché non compare una lesione cariosa.",
+              "immagine": "immagini/D06_B.webp",
+              "descrizione": "L’odontoiatra appoggia il modellino alla sola scheda dentale dell’episodio; la storia condivisa resta chiusa."
+            }
+          ],
+          "motivazione": null,
+          "dopo_conferma": {
+            "tipo": "scenario",
+            "id": "D07"
+          }
+        },
+        {
+          "id": "D07",
+          "titolo": "Un’informazione che deve viaggiare",
+          "domanda": "Quale comunicazione aggiungi?",
+          "input": {
+            "testo": "L’odontoiatra ha gestito l’episodio. La madre ricorda due visite precedenti per problemi simili. Il centro XLH non ha ancora questa informazione.",
+            "immagine": "immagini/D07_INPUT.webp",
+            "descrizione": "Bancone dello studio dentale, il dentista mostra a Elisa e alla madre una scheda recente accanto a un raccoglitore di episodi.",
+            "dati": []
+          },
+          "output": [
+            {
+              "id": "D07-A",
+              "testo": "Lasci nell’archivio odontoiatrico la scheda di ciascun episodio e mantieni il follow-up previsto.",
+              "immagine": "immagini/D07_A.webp",
+              "descrizione": "Il dentista inserisce la scheda nel solo archivio odontoiatrico sulla scrivania."
+            },
+            {
+              "id": "D07-B",
+              "testo": "Comunichi al centro il nuovo episodio e la ricorrenza, mantenendo il follow-up odontoiatrico.",
+              "immagine": "immagini/D07_B.webp",
+              "descrizione": "Il dentista affianca la scheda agli episodi precedenti e ne prepara copia in una busta per il centro."
+            }
+          ],
+          "motivazione": null,
+          "dopo_conferma": {
+            "tipo": "scenario",
+            "id": "D08"
+          }
+        },
+        {
+          "id": "D08",
+          "titolo": "La pausa in cortile",
+          "domanda": "Quale dato raccogli per rendere utile la rivalutazione?",
+          "input": {
+            "testo": "Elisa riferisce più dolore alle gambe durante la ricreazione. Ha cominciato a interrompere un gioco che fino a poco prima faceva come le compagne.",
+            "immagine": "immagini/D08_INPUT.webp",
+            "descrizione": "Cortile di scuola. Un gruppo gioca con una corda. Elisa sta seduta vicino a una compagna con le mani sulle ginocchia.",
+            "dati": []
+          },
+          "output": [
+            {
+              "id": "D08-A",
+              "testo": "Registri sede e frequenza del dolore e confronti anche le attività che riesce a sostenere oggi e prima.",
+              "immagine": "immagini/D08_A.webp",
+              "descrizione": "In studio, il pediatra mostra a Elisa fianco a fianco una mappa neutra del dolore e una scheda con corda e gioco."
+            },
+            {
+              "id": "D08-B",
+              "testo": "Registri sede e frequenza del dolore e rinvii la valutazione della funzione alla prossima visita.",
+              "immagine": "immagini/D08_B.webp",
+              "descrizione": "Stessa inquadratura ambulatoriale, la scheda del dolore è aperta e la scheda con la corda rimane sotto la cartellina."
+            }
+          ],
+          "motivazione": null,
+          "dopo_conferma": {
+            "tipo": "scenario",
+            "id": "D09"
+          }
+        },
+        {
+          "id": "D09",
+          "titolo": "La misura nel tempo",
+          "domanda": "Quale confronto ha maggiore valore per il team?",
+          "input": {
+            "testo": "All’ultima visita, l’allineamento degli arti inferiori appare cambiato rispetto al controllo precedente. Elisa riferisce anche maggiore fatica nel camminare.",
+            "immagine": "immagini/D09_INPUT.webp",
+            "descrizione": "Elisa in studio con madre, pediatra osserva con discrezione gli arti inferiori e ha due schede con silhouette neutre in piedi.",
+            "dati": []
+          },
+          "output": [
+            {
+              "id": "D09-A",
+              "testo": "Rilevare l’allineamento attuale e conservarlo come nuovo riferimento al prossimo controllo.",
+              "immagine": "immagini/D09_A.webp",
+              "descrizione": "Il pediatra aggiorna una singola scheda sul tavolo, l’altra resta nella cartella chiusa."
+            },
+            {
+              "id": "D09-B",
+              "testo": "Confrontare le rilevazioni precedenti con quelle attuali e condividere il cambiamento con il team ortopedico e metabolico.",
+              "immagine": "immagini/D09_B.webp",
+              "descrizione": "Il pediatra dispone due schede identiche affiancate per mostrare il cambiamento e apre la busta per il team."
+            }
+          ],
+          "motivazione": {
+            "domanda": "Quale elemento confronteresti in modo ripetibile al prossimo controllo?",
+            "facoltativa": true,
+            "limite_caratteri": 300
+          },
+          "dopo_conferma": {
+            "tipo": "scenario",
+            "id": "D10"
+          }
+        },
+        {
+          "id": "D10",
+          "titolo": "Il colloquio di fine visita",
+          "domanda": "Quale piano consegni?",
+          "input": {
+            "testo": "Nella stessa fase emergono recidive dentali, dolore durante il gioco e variazioni dell’allineamento. Elisa e sua madre chiedono chi coordinerà i prossimi controlli.",
+            "immagine": "immagini/D10_INPUT.webp",
+            "descrizione": "Elisa e madre al tavolo con due professionisti, tre fascicoli e un calendario, atmosfera collaborativa.",
+            "dati": []
+          },
+          "output": [
+            {
+              "id": "D10-A",
+              "testo": "Un recapito e un calendario dei diversi specialisti, ciascuno con la propria scheda.",
+              "immagine": "immagini/D10_A.webp",
+              "descrizione": "I clinici consegnano tre cartoncini distinti, i fascicoli restano su lati diversi."
+            },
+            {
+              "id": "D10-B",
+              "testo": "Un referente e un piano condiviso che colleghi controlli dentali, funzione e rivalutazione ortopedico-metabolica.",
+              "immagine": "immagini/D10_B.webp",
+              "descrizione": "I clinici mostrano una sola scheda integrata con tre aree sintetiche, appoggiata sul calendario aperto."
+            }
+          ],
+          "motivazione": null,
+          "dopo_conferma": {
+            "tipo": "referto",
+            "id": "M2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "titolo": "La consegna prima del passaggio",
+      "obiettivo": "Raccogli il punto di vista dell’adolescente, riconosci il disturbo uditivo e prepara il passaggio al servizio dell’adulto.",
+      "paziente": {
+        "nome": "Samuele",
+        "eta": 16,
+        "sesso": "maschile",
+        "fase": "Adolescenza",
+        "origine": "Simulazione basata sulle fonti del notebook"
+      },
+      "dilemmi": [
+        {
+          "id": "D11",
+          "titolo": "La domanda va a Samuele",
+          "domanda": "Come apri la valutazione della funzione?",
+          "input": {
+            "testo": "Samuele, 16 anni, ha XLH confermata ed è ancora seguito in pediatria. Accompagnato dal padre, dice che a scuola ha meno energia. Il padre vede pochi cambiamenti a casa.",
+            "immagine": "immagini/D11_INPUT.webp",
+            "descrizione": "Ambulatorio adolescenti. Samuele e il padre seduti davanti a un pediatra, zaino scolastico appoggiato accanto, materiali neutri.",
+            "dati": []
+          },
+          "output": [
+            {
+              "id": "D11-A",
+              "testo": "Chiedi prima a Samuele che cosa è diventato difficile a scuola o nello sport, poi integri il racconto del padre.",
+              "immagine": "immagini/D11_A.webp",
+              "descrizione": "Il pediatra guarda direttamente Samuele e apre una scheda con semplici simboli di scuola e sport."
+            },
+            {
+              "id": "D11-B",
+              "testo": "Usi il confronto con il padre come dato funzionale principale e chiedi a Samuele un giudizio complessivo.",
+              "immagine": "immagini/D11_B.webp",
+              "descrizione": "Il pediatra orienta scheda e sguardo verso il padre, Samuele è accanto con lo zaino, stessa composizione."
+            }
+          ],
+          "motivazione": null,
+          "dopo_conferma": {
+            "tipo": "scenario",
+            "id": "D12"
+          }
+        },
+        {
+          "id": "D12",
+          "titolo": "Quando il rumore cambia",
+          "domanda": "Quale seguito programmi?",
+          "input": {
+            "testo": "Samuele racconta che fatica a seguire il parlato quando c’è rumore e chiede spesso di ripetere. È un cambiamento recente rispetto al suo funzionamento abituale.",
+            "immagine": "immagini/D12_INPUT.webp",
+            "descrizione": "Aula scolastica sobria, Samuele cerca di seguire una compagna che parla sullo sfondo di un piccolo gruppo, nessun segno grafico diagnostico.",
+            "dati": []
+          },
+          "output": [
+            {
+              "id": "D12-A",
+              "testo": "Osservi se il disturbo segue la stanchezza e lo rivaluti dopo aver misurato l’affaticamento.",
+              "immagine": "immagini/D12_A.webp",
+              "descrizione": "In studio, pediatra e Samuele guardano una scheda di fatica con icone di attività."
+            },
+            {
+              "id": "D12-B",
+              "testo": "Registri il cambiamento e lo indirizzi a una valutazione audiologica dedicata.",
+              "immagine": "immagini/D12_B.webp",
+              "descrizione": "Stesso studio, aggiungi accanto alla scheda un modulo illustrato con cuffie audiometriche sobrie."
+            }
+          ],
+          "motivazione": null,
+          "dopo_conferma": {
+            "tipo": "scenario",
+            "id": "D13"
+          }
+        },
+        {
+          "id": "D13",
+          "titolo": "Il referto degli anni prima",
+          "domanda": "Quale contenuto trasmetti?",
+          "input": {
+            "testo": "Nella cartella di Samuele figurano un intervento ortopedico e ascessi dentali pregressi. Il servizio dell’adulto riceverà una sintesi, mentre si prepara il trasferimento.",
+            "immagine": "immagini/D13_INPUT.webp",
+            "descrizione": "Nello studio di transizione, fascicolo storico aperto davanti a Samuele e a due clinici, agenda e busta al centro.",
+            "dati": []
+          },
+          "output": [
+            {
+              "id": "D13-A",
+              "testo": "Invii il solo ultimo referto con la terapia attuale, tenendo gli eventi pregressi per richieste specifiche.",
+              "immagine": "immagini/D13_A.webp",
+              "descrizione": "Dal medesimo fascicolo il pediatra prende un solo foglio recente e lo mette nella busta."
+            },
+            {
+              "id": "D13-B",
+              "testo": "Invii decorso, terapie, interventi, complicanze e valutazioni in corso insieme agli esami più recenti.",
+              "immagine": "immagini/D13_B.webp",
+              "descrizione": "Il pediatra organizza più sezioni del fascicolo accanto alla busta e le condivide con la collega dell’adulto."
+            }
+          ],
+          "motivazione": null,
+          "dopo_conferma": {
+            "tipo": "scenario",
+            "id": "D14"
+          }
+        },
+        {
+          "id": "D14",
+          "titolo": "A chi scrivi se cambia",
+          "domanda": "Quale passaggio provi con lui?",
+          "input": {
+            "testo": "Samuele riconosce il nome del nuovo servizio, ma dice che finora è sempre stato il padre a contattare il centro. Il primo controllo dell’adulto si sta organizzando.",
+            "immagine": "immagini/D14_INPUT.webp",
+            "descrizione": "Samuele tiene il telefono spento sul tavolo, padre accanto e pediatra di fronte, con un piccolo biglietto contatti.",
+            "dati": []
+          },
+          "output": [
+            {
+              "id": "D14-A",
+              "testo": "Gli chiedi di spiegare a chi segnalerebbe un cambiamento e concordi il contatto con lui e il padre.",
+              "immagine": "immagini/D14_A.webp",
+              "descrizione": "Il pediatra orienta il biglietto verso Samuele, che indica sul proprio telefono come avrebbe fatto il contatto."
+            },
+            {
+              "id": "D14-B",
+              "testo": "Consegni il recapito al padre e rinvii la verifica dell’autonomia al primo accesso dell’adulto.",
+              "immagine": "immagini/D14_B.webp",
+              "descrizione": "Il pediatra consegna lo stesso biglietto al padre mentre il telefono di Samuele resta sul tavolo."
+            }
+          ],
+          "motivazione": null,
+          "dopo_conferma": {
+            "tipo": "scenario",
+            "id": "D15"
+          }
+        },
+        {
+          "id": "D15",
+          "titolo": "Il primo accesso va confermato",
+          "domanda": "Come concludi la preparazione del trasferimento?",
+          "input": {
+            "testo": "Il servizio dell’adulto è stato individuato, ma non risulta ancora fissata una prima visita. Samuele ha una valutazione audiologica in corso.",
+            "immagine": "immagini/D15_INPUT.webp",
+            "descrizione": "Due clinici con Samuele al tavolo, agenda chiusa e pratica audiologica con semplice pittogramma non diagnostico.",
+            "dati": []
+          },
+          "output": [
+            {
+              "id": "D15-A",
+              "testo": "Fornisci un nuovo recapito e lasci che la famiglia fissi la visita dopo l’audiologia.",
+              "immagine": "immagini/D15_A.webp",
+              "descrizione": "Il pediatra porge un cartoncino, l’agenda è chiusa e la scheda audiologica rimane separata."
+            },
+            {
+              "id": "D15-B",
+              "testo": "Concordi la visita e il referente con il servizio destinatario e trasferisci anche lo stato della valutazione in corso.",
+              "immagine": "immagini/D15_B.webp",
+              "descrizione": "Entrambi i clinici indicano la stessa agenda aperta, con la scheda audiologica e le cuffie stilizzate nel fascicolo condiviso."
+            }
+          ],
+          "motivazione": {
+            "domanda": "Come verificheresti che il servizio destinatario abbia preso il caso in carico?",
+            "facoltativa": true,
+            "limite_caratteri": 300
+          },
+          "dopo_conferma": {
+            "tipo": "referto",
+            "id": "M3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "titolo": "Dal peggioramento alla rivalutazione",
+      "obiettivo": "Riconosci il cambiamento dopo la sospensione, gestisci il sospetto di frattura e integra la rivalutazione dell’adulto.",
+      "paziente": {
+        "nome": "Giulia",
+        "eta": 18,
+        "sesso": "femminile",
+        "fase": "Giovane adulta",
+        "origine": "Adattamento didattico del caso Marcucci. Nome ed età di gioco sono dati narrativi"
+      },
+      "dilemmi": [
+        {
+          "id": "D16",
+          "titolo": "Alzarsi dal letto",
+          "input": {
+            "testo": "Giulia, 18 anni nella simulazione, ha XLH diagnosticata nell’infanzia. Durante il passaggio all’adulto il burosumab è stato sospeso. Due mesi dopo riferisce più fatica, dolore alle anche e alla colonna e rigidità mattutina.",
+            "immagine": "immagini/D16_INPUT.webp",
+            "descrizione": "Camera da letto all’alba, Giulia seduta sul bordo del letto con abiti da casa avorio e cardigan ruggine, infila lentamente una pantofola; telefono sul comodino.",
+            "dati": []
+          },
+          "domanda": "Come gestisci questa novità rispetto al quadro precedente?",
+          "output": [
+            {
+              "id": "D16-A",
+              "testo": "Mantenere il controllo già fissato e tenere un diario fino a quell’appuntamento.",
+              "immagine": "immagini/D16_A.webp",
+              "descrizione": "Giulia seduta presso la stessa finestra annota i sintomi su un diario, telefono sul ripiano."
+            },
+            {
+              "id": "D16-B",
+              "testo": "Anticipare il contatto con il centro per rivalutare insieme sintomi e funzione.",
+              "immagine": "immagini/D16_B.webp",
+              "descrizione": "Giulia al telefono vicino alla finestra, tiene in mano la scheda del centro."
+            }
+          ],
+          "motivazione": null,
+          "dopo_conferma": {
+            "tipo": "scenario",
+            "id": "D17"
+          }
+        },
+        {
+          "id": "D17",
+          "titolo": "Un passo a bassa energia",
+          "input": {
+            "testo": "A cinque mesi dalla sospensione, dopo un trauma a bassa energia, compare un nuovo dolore focale alla caviglia sinistra. Giulia segnala difficoltà a caricare.",
+            "immagine": "immagini/D17_INPUT.webp",
+            "descrizione": "Marciapiede piano, Giulia si siede su una panchina dopo un piccolo inciampo e indica la caviglia sinistra, nessuna ferita visibile.",
+            "dati": []
+          },
+          "domanda": "Che cosa cambia nell’inquadramento iniziale?",
+          "output": [
+            {
+              "id": "D17-A",
+              "testo": "Considerare già una possibile frattura e avviare la valutazione clinica e l’imaging appropriato.",
+              "immagine": "immagini/D17_A.webp",
+              "descrizione": "Giulia è seduta sulla panchina. La dottoressa esamina la caviglia e indica un modulo di richiesta radiologica."
+            },
+            {
+              "id": "D17-B",
+              "testo": "Gestire inizialmente come esito distorsivo e riservare la ricerca di una frattura ai sintomi persistenti.",
+              "immagine": "immagini/D17_B.webp",
+              "descrizione": "Sulla stessa panchina, la dottoressa porge una scheda di osservazione; sul tavolino compare una benda elastica."
+            }
+          ],
+          "motivazione": {
+            "domanda": "Quali due elementi rendono plausibile una lesione ossea in questa scena?",
+            "facoltativa": true,
+            "limite_caratteri": 300
+          },
+          "dopo_conferma": {
+            "tipo": "scenario",
+            "id": "D18"
+          }
+        },
+        {
+          "id": "D18",
+          "titolo": "Il referto al centro",
+          "input": {
+            "testo": "La risonanza magnetica del caso riporta una rima di frattura con edema della spongiosa, al malleolo laterale sinistro.",
+            "immagine": "immagini/D18_INPUT.webp",
+            "descrizione": "Stanza referti, dottoressa osserva una RM di caviglia sullo schermo, sfocata e illeggibile, cartella blu aperta sul banco.",
+            "dati": [
+              {
+                "etichetta": "RM caviglia sinistra",
+                "valore": "Rima di frattura con edema della spongiosa al malleolo laterale"
+              }
+            ]
+          },
+          "domanda": "Quale formulazione passi al centro dell’adulto?",
+          "output": [
+            {
+              "id": "D18-A",
+              "testo": "Frattura del malleolo laterale sinistro documentata alla RM, dopo trauma a bassa energia.",
+              "immagine": "immagini/D18_A.webp",
+              "descrizione": "La dottoressa ripone nella busta copia del referto completo affiancata da due schede della valutazione clinica."
+            },
+            {
+              "id": "D18-B",
+              "testo": "Edema del malleolo laterale sinistro dopo un trauma, senza evidenza di frattura nel referto.",
+              "immagine": "immagini/D18_B.webp",
+              "descrizione": "La dottoressa ripone una breve scheda riassuntiva nella busta, lasciando il referto RM completo sulla scrivania."
+            }
+          ],
+          "motivazione": null,
+          "dopo_conferma": {
+            "tipo": "scenario",
+            "id": "D19"
+          }
+        },
+        {
+          "id": "D19",
+          "titolo": "Un cambio misurabile",
+          "input": {
+            "testo": "Nella storia del caso il cammino in sei minuti passa da 500 a 420 m e il dolore VAS da 2 a 7.",
+            "immagine": "immagini/D19_INPUT.webp",
+            "descrizione": "Corridoio ambulatoriale con una corsia piana, Giulia e dottoressa al termine della rilevazione, cronometro in mano e cartella blu su una sedia.",
+            "dati": [
+              {
+                "etichetta": "Cammino in sei minuti",
+                "valore": "500 → 420 m"
+              },
+              {
+                "etichetta": "Dolore VAS",
+                "valore": "2 → 7"
+              }
+            ]
+          },
+          "domanda": "Quale restituzione è più aderente ai dati?",
+          "output": [
+            {
+              "id": "D19-A",
+              "testo": "Nel periodo osservato, dolore e capacità di cammino peggiorano e vanno letti con il quadro complessivo.",
+              "immagine": "immagini/D19_A.webp",
+              "descrizione": "Dottoressa affianca scheda del dolore e registrazione del cammino con il cronometro vicino."
+            },
+            {
+              "id": "D19-B",
+              "testo": "Le variazioni sono interpretabili solo dopo la normalizzazione della fosfatemia.",
+              "immagine": "immagini/D19_B.webp",
+              "descrizione": "Dottoressa inquadra alla scrivania solo la scheda biochimica e poggia il cronometro di lato."
+            }
+          ],
+          "motivazione": null,
+          "dopo_conferma": {
+            "tipo": "scenario",
+            "id": "D20"
+          }
+        },
+        {
+          "id": "D20",
+          "titolo": "Le condizioni per rivalutare",
+          "input": {
+            "testo": "Il centro dell’adulto riceve il referto della frattura e la documentazione del peggioramento clinico, biochimico e funzionale osservato nel periodo dopo la sospensione.",
+            "immagine": "immagini/D20_INPUT.webp",
+            "descrizione": "Dottoressa dell’adulto al tavolo, Giulia di fronte, cartella blu aperta con tre documenti distinti, atmosfera deliberativa.",
+            "dati": []
+          },
+          "domanda": "Che cosa chiedi al centro dell’adulto?",
+          "output": [
+            {
+              "id": "D20-A",
+              "testo": "Riprendere lo stesso schema pediatrico, usando la risposta passata come criterio sufficiente.",
+              "immagine": "immagini/D20_A.webp",
+              "descrizione": "Sul tavolo rimane aperto solo il fascicolo pediatrico, la dottoressa lo confronta con una scheda terapeutica astratta."
+            },
+            {
+              "id": "D20-B",
+              "testo": "Rivalutare il trattamento dell’adulto sulla base del quadro attuale e dei criteri applicabili alla paziente.",
+              "immagine": "immagini/D20_B.webp",
+              "descrizione": "Sullo stesso tavolo la dottoressa accosta documenti clinico, radiologico e funzionale prima di compilare la scheda."
+            }
+          ],
+          "motivazione": null,
+          "dopo_conferma": {
+            "tipo": "referto",
+            "id": "M4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "titolo": "Nuovi segnali in un quadro cronico",
+      "obiettivo": "Riconosci i cambiamenti che richiedono valutazione dedicata partendo dal quadro abituale e dagli antecedenti.",
+      "paziente": {
+        "nome": "Enrico",
+        "eta": 47,
+        "sesso": "maschile",
+        "fase": "Età adulta",
+        "origine": "Simulazione basata sulle fonti per l’adulto"
+      },
+      "dilemmi": [
+        {
+          "id": "D21",
+          "titolo": "Una sede di dolore nuova",
+          "domanda": "Quale ipotesi mantieni aperta subito?",
+          "input": {
+            "testo": "Enrico, 47 anni, ha XLH già diagnosticata e artrosi al ginocchio. Riferisce un dolore nuovo e localizzato alla coscia, diverso dal dolore al ginocchio che conosce.",
+            "immagine": "immagini/D21_INPUT.webp",
+            "descrizione": "Enrico, uomo di 47 anni, si indica la parte alta della coscia durante la visita. Sul ripiano figura un vecchio fascicolo ortopedico.",
+            "dati": []
+          },
+          "output": [
+            {
+              "id": "D21-A",
+              "testo": "Tratti il sintomo come una riacutizzazione dell’artrosi e valuti il resto dopo la risposta.",
+              "immagine": "immagini/D21_A.webp",
+              "descrizione": "Il medico osserva il solo schema del ginocchio nel fascicolo storico."
+            },
+            {
+              "id": "D21-B",
+              "testo": "Consideri anche una lesione ossea nel nuovo inquadramento e valuti sede, funzione ed eventuale imaging appropriato.",
+              "immagine": "immagini/D21_B.webp",
+              "descrizione": "Il medico mette accanto allo schema del ginocchio una nuova mappa di sede del dolore e un foglio di valutazione."
+            }
+          ],
+          "motivazione": null,
+          "dopo_conferma": {
+            "tipo": "scenario",
+            "id": "D22"
+          }
+        },
+        {
+          "id": "D22",
+          "titolo": "Il reperto dell’ecografia",
+          "domanda": "Quale confronto documenti?",
+          "input": {
+            "testo": "Nel controllo periodico l’ecografia riporta nefrocalcinosi. Enrico è stato trattato in passato con fosfato orale e vitamina D attiva.",
+            "immagine": "immagini/D22_INPUT.webp",
+            "descrizione": "Ambulatorio adulto con ecografo sfocato. Enrico e il medico guardano un referto neutro, nessuna immagine diagnostica leggibile.",
+            "dati": []
+          },
+          "output": [
+            {
+              "id": "D22-A",
+              "testo": "Metti insieme storia terapeutica, reperti renali e parametri di funzione renale e calciuria per la revisione specialistica.",
+              "immagine": "immagini/D22_A.webp",
+              "descrizione": "Il medico allinea il referto ecografico, la storia terapeutica e due schede di laboratorio."
+            },
+            {
+              "id": "D22-B",
+              "testo": "Registri l’ecografia come reperto indipendente e prosegui con il solo monitoraggio scheletrico.",
+              "immagine": "immagini/D22_B.webp",
+              "descrizione": "Il medico chiude il referto nella sua busta e apre sul tavolo solo la scheda scheletrica."
+            }
+          ],
+          "motivazione": null,
+          "dopo_conferma": {
+            "tipo": "scenario",
+            "id": "D23"
+          }
+        },
+        {
+          "id": "D23",
+          "titolo": "La sensibilità è cambiata",
+          "domanda": "Quale elemento orienta la valutazione?",
+          "input": {
+            "testo": "Durante una visita Enrico riferisce nuova debolezza alle gambe e alterazioni della sensibilità. Da tempo ha rigidità e cammina meno, ma questi sintomi sono nuovi.",
+            "immagine": "immagini/D23_INPUT.webp",
+            "descrizione": "Enrico seduto con una mano sulla gamba, racconta il sintomo a un medico. Sul tavolo una cartella e un cronometro.",
+            "dati": []
+          },
+          "output": [
+            {
+              "id": "D23-A",
+              "testo": "La mobilità ridotta, da misurare prima di decidere se approfondire i disturbi sensitivi.",
+              "immagine": "immagini/D23_A.webp",
+              "descrizione": "Il medico tiene il cronometro e una scheda con cammino stilizzato alla stessa altezza della cartella."
+            },
+            {
+              "id": "D23-B",
+              "testo": "L’associazione tra nuova debolezza e disturbi sensitivi, da portare a valutazione clinica mirata.",
+              "immagine": "immagini/D23_B.webp",
+              "descrizione": "Il medico mostra una scheda con schema neutro di sensibilità e forza, lasciando il cronometro sul banco."
+            }
+          ],
+          "motivazione": {
+            "domanda": "Quale differenza separa la limitazione abituale dal nuovo segnale?",
+            "facoltativa": true,
+            "limite_caratteri": 300
+          },
+          "dopo_conferma": {
+            "tipo": "scenario",
+            "id": "D24"
+          }
+        },
+        {
+          "id": "D24",
+          "titolo": "Le cose che ha smesso di fare",
+          "domanda": "Come rendi valutabile l’impatto nel tempo?",
+          "input": {
+            "testo": "Enrico ha ridotto alcune attività che per lui contano. Il laboratorio da solo non descrive quanto gli sia diventato difficile camminare e lavorare.",
+            "immagine": "immagini/D24_INPUT.webp",
+            "descrizione": "Enrico è seduto davanti alla dottoressa, con la borsa degli attrezzi appoggiata accanto alla sedia.",
+            "dati": []
+          },
+          "output": [
+            {
+              "id": "D24-A",
+              "testo": "Affianchi agli esami misure confrontabili di dolore e funzione e registri l’attività concreta che è cambiata.",
+              "immagine": "immagini/D24_A.webp",
+              "descrizione": "In ambulatorio, Enrico e il medico confrontano referto, cronometro e una scheda con attività quotidiane."
+            },
+            {
+              "id": "D24-B",
+              "testo": "Usi le variazioni di laboratorio per decidere se aggiungere una misura standardizzata della funzione.",
+              "immagine": "immagini/D24_B.webp",
+              "descrizione": "Stesso ambulatorio, persone e posa. Il medico tiene in primo piano solo il referto, cronometro e scheda attività sono sul ripiano."
+            }
+          ],
+          "motivazione": null,
+          "dopo_conferma": {
+            "tipo": "scenario",
+            "id": "D25"
+          }
+        },
+        {
+          "id": "D25",
+          "titolo": "Chi tiene insieme il quadro",
+          "domanda": "Quale restituzione organizzi?",
+          "input": {
+            "testo": "Sono emersi nuovi problemi su più piani: dolore focale, un reperto renale e cambiamenti di funzione. Enrico chiede quale visita seguirà l’insieme.",
+            "immagine": "immagini/D25_INPUT.webp",
+            "descrizione": "Enrico al tavolo con medico adulto e collega, tre documenti neutri davanti a loro, nessuna grafica diagnostica.",
+            "dati": []
+          },
+          "output": [
+            {
+              "id": "D25-A",
+              "testo": "Tre indicazioni separate per i consulti, lasciando a ogni professionista la propria parte.",
+              "immagine": "immagini/D25_A.webp",
+              "descrizione": "I clinici dispongono tre buste separate davanti a Enrico e non le riuniscono."
+            },
+            {
+              "id": "D25-B",
+              "testo": "Un piano con riferimento specialistico, aggiornamento condiviso dei consulti e obiettivi di monitoraggio concordati.",
+              "immagine": "immagini/D25_B.webp",
+              "descrizione": "I clinici allineano i tre referti e mostrano un unico piano condiviso al paziente."
+            }
+          ],
+          "motivazione": null,
+          "dopo_conferma": {
+            "tipo": "referto",
+            "id": "M5"
+          }
+        }
+      ]
+    }
+  ]
+}

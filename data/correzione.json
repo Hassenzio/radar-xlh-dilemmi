@@ -1,0 +1,498 @@
+{
+  "schema": "radar-xlh.correzione.v2",
+  "notebook": "https://notebook.google.com/notebook/069a5764-5f85-4bb8-9bd5-abf1010b6997?authuser=3",
+  "fonti": {
+    "S1": {
+      "file": "03 Marcucci Caso clinico con red flags per modulo 6 XLH_ transizione pediatrico-adulto e red flags.pptx",
+      "sections": {
+        "1": "XLH: diagnosi e anamnesi clinica",
+        "2": "Trattamento pediatrico e risposta a burosumab",
+        "3": "Transizione: sospensione della terapia",
+        "4": "Dopo la sospensione: sintomi e frattura",
+        "5": "A 6 mesi: peggioramento biochimico",
+        "6": "Funzione, dolore e ripresa terapeutica"
+      }
+    },
+    "S2": {
+      "file": "Il monitoraggio dell’Ipofosfatemia X-linked (XLH) nel paziente adulto Modulo 2.03.pdf"
+    },
+    "P1": {
+      "file": "01 Grandone Quando sospettare lXLH nel bambino.pptx"
+    },
+    "P2": {
+      "file": "02 Grandone XLH nel bambino Mappatura e network di referral.pptx"
+    },
+    "P3": {
+      "file": "Arcidiacono Pillola 02.02.pptx"
+    },
+    "P4": {
+      "file": "IT_XLH_SlideKit interattivo di Patologia XLH PED Modulo 2.03.pdf"
+    },
+    "P5": {
+      "file": "follow-up di bambini ed adolescenti affetti da XLH Modulo 7.04.pdf"
+    },
+    "T1": {
+      "file": "20260519_Service strategy for XLH diagnosis Modulo 4.07.pdf"
+    },
+    "A1": {
+      "file": "Il monitoraggio dell’Ipofosfatemia X-linked (XLH) nel paziente adulto Modulo 2.03.pdf"
+    },
+    "A2": {
+      "file": "02 Marcucci bozza XLH_manifestazioni_adulto_update_2026.pptx",
+      "sections": {
+        "04": "Osteomalacia, fratture e pseudofratture",
+        "05": "Osteoartrosi precoce ed entesopatie",
+        "06": "Manifestazioni dentarie",
+        "07": "Ipoacusia e sintomi neurologici",
+        "08": "Nefrocalcinosi e funzione renale",
+        "13": "Complicanze della terapia convenzionale",
+        "14": "Qualità di vita e carico nell’adulto",
+        "15": "Azioni di FGF23 e sintesi clinica"
+      }
+    }
+  },
+  "regole": {
+    "scelta_corretta": 1,
+    "altra_scelta": 0,
+    "motivazione_punti": 0,
+    "massimo_per_manche": 5,
+    "massimo_ciclo_se_mostrato": 25,
+    "algoritmo": "Confermare una sola scelta per dilemma e salvare l’ID stabile. Sommare +1 per ogni ID atteso. Un tentativo incompleto non ha referto. Conservare ordine e risposte in caso di ripresa. Mostrare esiti soltanto dopo cinque conferme. Una ripetizione apre un nuovo tentativo. Mostrare tutte le azioni delle red flag mancate anche con 4/5."
+  },
+  "livelli": [
+    {
+      "punteggio": 0,
+      "titolo": "Da ricostruire",
+      "testo": "Hai mancato tutti e cinque i passaggi valutati. Riparti dalla prima informazione che dovrebbe cambiare la decisione."
+    },
+    {
+      "punteggio": 1,
+      "titolo": "Primo riconoscimento",
+      "testo": "Hai individuato un solo passaggio. Rivedi gli snodi mancati e collega ciascun segnale alla risposta da attivare."
+    },
+    {
+      "punteggio": 2,
+      "titolo": "Riconoscimento parziale",
+      "testo": "Hai riconosciuto due passaggi. Confronta le motivazioni delle tre scelte mancate e cerca dove si è interrotto il percorso."
+    },
+    {
+      "punteggio": 3,
+      "titolo": "Applicazione discontinua",
+      "testo": "Hai riconosciuto tre passaggi. Usa i due esiti mancati per verificare dove cambia la tua decisione."
+    },
+    {
+      "punteggio": 4,
+      "titolo": "Applicazione solida",
+      "testo": "Hai riconosciuto quattro passaggi. Rivedi la singola scelta mancata e individua il segnale che avrebbe dovuto farti agire diversamente."
+    },
+    {
+      "punteggio": 5,
+      "titolo": "Padronanza nella simulazione",
+      "testo": "Hai riconosciuto tutti i passaggi di questa manche. Prova a descrivere quale prassi concreta useresti per ripeterli."
+    }
+  ],
+  "manche": [
+    {
+      "id": "M1",
+      "focus_referto": "Sospetto, fosfatemia e referral",
+      "recupero": "Ripercorri la sequenza crescita e andatura → fosfatemia per età → approfondimento renale → invio motivato.",
+      "dilemmi": [
+        {
+          "id": "D01",
+          "obiettivo": "Riconoscere un andamento progressivo",
+          "origine_scenario": "Simulazione basata sulle fonti pediatriche",
+          "dominio": "Sospetto, fosfatemia e referral",
+          "output_atteso": "D01-B",
+          "ragionamento": "La combinazione di calo staturale e deformità progressiva rende pertinente l’ipotesi di rachitismo e l’inquadramento metabolico. Il quadro apre un sospetto, che richiede verifica.",
+          "fonti": [
+            "P1:Quadro clinico e crescita staturale",
+            "P2:Red flag e ruolo del PLS"
+          ],
+          "azione_red_flag": "Riconosci la combinazione di calo staturale e cambiamento progressivo degli arti.",
+          "elementi_motivazione": [
+            "Calo della velocità di crescita o dei percentili",
+            "Andamento progressivo dell’incurvamento o variazione dell’andatura"
+          ]
+        },
+        {
+          "id": "D02",
+          "obiettivo": "Comporre il primo bilancio",
+          "origine_scenario": "Simulazione basata sulle fonti pediatriche",
+          "dominio": "Sospetto, fosfatemia e referral",
+          "output_atteso": "D02-A",
+          "ragionamento": "Il fosfato è centrale nell’inquadramento di un possibile rachitismo ipofosfatemico. Ripetere solo calcio e 25(OH)D lascia scoperto il segnale ricercato.",
+          "fonti": [
+            "P1:Profilo biochimico",
+            "P2:Approccio del PLS"
+          ],
+          "azione_red_flag": null,
+          "elementi_motivazione": []
+        },
+        {
+          "id": "D03",
+          "obiettivo": "Interpretare la fosfatemia per età",
+          "origine_scenario": "Simulazione basata sulle fonti pediatriche",
+          "dominio": "Sospetto, fosfatemia e referral",
+          "output_atteso": "D03-B",
+          "ragionamento": "La fosfatemia fisiologica varia con l’età. In un bambino il confronto con il solo intervallo adulto può occultare l’ipofosfatemia.",
+          "fonti": [
+            "P1:Fosforemia a digiuno e riferimenti per età",
+            "P3:Livelli in età pediatrica"
+          ],
+          "azione_red_flag": "Verifica il riferimento del laboratorio specifico per l’età pediatrica.",
+          "elementi_motivazione": []
+        },
+        {
+          "id": "D04",
+          "obiettivo": "Contestualizzare la perdita renale",
+          "origine_scenario": "Simulazione basata sulle fonti pediatriche",
+          "dominio": "Sospetto, fosfatemia e referral",
+          "output_atteso": "D04-A",
+          "ragionamento": "In presenza di ipofosfatemia un TmP/GFR ridotto indica che il rene riassorbe meno fosfato di quanto atteso. Il risultato orienta la diagnosi differenziale senza stabilire da solo la causa genetica.",
+          "fonti": [
+            "P1:Criteri biochimici",
+            "P3:Valutazione dell’escrezione urinaria di fosfato"
+          ],
+          "azione_red_flag": null,
+          "elementi_motivazione": []
+        },
+        {
+          "id": "D05",
+          "obiettivo": "Completare il referral pediatrico",
+          "origine_scenario": "Simulazione basata sulle fonti pediatriche",
+          "dominio": "Sospetto, fosfatemia e referral",
+          "output_atteso": "D05-B",
+          "ragionamento": "Una storia familiare negativa non esclude l’XLH. Il centro può partire da un quesito motivato e dai dati raccolti per orientare gli approfondimenti.",
+          "fonti": [
+            "P1:Familiarità e genetica",
+            "P2:Network di referral"
+          ],
+          "azione_red_flag": "Attiva il referral su dati clinici e biochimici anche con familiarità negativa.",
+          "elementi_motivazione": []
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "focus_referto": "Monitoraggio pediatrico multidisciplinare",
+      "recupero": "Scegli un dato dentale e un dato di funzione da registrare e condividere con il referente di Elisa.",
+      "dilemmi": [
+        {
+          "id": "D06",
+          "obiettivo": "Riconoscere la manifestazione dentale",
+          "origine_scenario": "Simulazione basata sulle fonti pediatriche",
+          "dominio": "Monitoraggio pediatrico multidisciplinare",
+          "output_atteso": "D06-A",
+          "ragionamento": "Infezioni endodontiche e ascessi spontanei possono interessare denti apparentemente sani nell’XLH. La valutazione odontoiatrica dell’episodio resta centrale.",
+          "fonti": [
+            "P2:Odontoiatra e manifestazioni orali",
+            "P4:Manifestazioni dentali"
+          ],
+          "azione_red_flag": "Collega l’ascesso spontaneo al follow-up dentale della XLH.",
+          "elementi_motivazione": []
+        },
+        {
+          "id": "D07",
+          "obiettivo": "Condividere una ricorrenza tra servizi",
+          "origine_scenario": "Simulazione basata sulle fonti pediatriche",
+          "dominio": "Monitoraggio pediatrico multidisciplinare",
+          "output_atteso": "D07-B",
+          "ragionamento": "Registrare gli episodi soltanto separatamente rende meno visibile la ricorrenza. Il follow-up condiviso aiuta a ricostruire la storia e coordinare i servizi.",
+          "fonti": [
+            "P2:Prevenzione e cura dentale e follow-up condiviso",
+            "P5:Salute dentale"
+          ],
+          "azione_red_flag": null,
+          "elementi_motivazione": []
+        },
+        {
+          "id": "D08",
+          "obiettivo": "Dare un peso al calo di partecipazione",
+          "origine_scenario": "Simulazione basata sulle fonti pediatriche",
+          "dominio": "Monitoraggio pediatrico multidisciplinare",
+          "output_atteso": "D08-A",
+          "ragionamento": "La perdita di partecipazione è un segnale funzionale. Documentare che cosa è cambiato collega il dolore alla vita quotidiana e rende valutabile il decorso.",
+          "fonti": [
+            "P2:Riabilitazione e gestione del dolore",
+            "P4:Muscolo-scheletrico",
+            "P5:Limitazioni funzionali"
+          ],
+          "azione_red_flag": null,
+          "elementi_motivazione": []
+        },
+        {
+          "id": "D09",
+          "obiettivo": "Leggere una progressione scheletrica",
+          "origine_scenario": "Simulazione basata sulle fonti pediatriche",
+          "dominio": "Monitoraggio pediatrico multidisciplinare",
+          "output_atteso": "D09-B",
+          "ragionamento": "La progressione della deformità e il cambiamento della funzione sono informazioni correlate. Il confronto con la storia aiuta il team a stabilire se e come approfondire.",
+          "fonti": [
+            "P2:Ruolo ortopedico e monitoraggio della crescita",
+            "P4:Quadro muscolo-scheletrico"
+          ],
+          "azione_red_flag": "Confronta nel tempo deformità e funzione e comunica il cambiamento al team.",
+          "elementi_motivazione": [
+            "Confronto ripetibile dell’allineamento o della funzione",
+            "Riferimento al controllo precedente o a una baseline"
+          ]
+        },
+        {
+          "id": "D10",
+          "obiettivo": "Costruire un follow-up condiviso",
+          "origine_scenario": "Simulazione basata sulle fonti pediatriche",
+          "dominio": "Monitoraggio pediatrico multidisciplinare",
+          "output_atteso": "D10-B",
+          "ragionamento": "L’XLH pediatrica coinvolge più ambiti. Un referente e obiettivi condivisi aiutano a mantenere visibili i cambiamenti tra un controllo e l’altro.",
+          "fonti": [
+            "P2:Gestione multidisciplinare e follow-up",
+            "P5:Gestione e follow-up pediatrico"
+          ],
+          "azione_red_flag": null,
+          "elementi_motivazione": []
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "focus_referto": "Voce dell’adolescente, udito e transizione",
+      "recupero": "Verifica a chi Samuele può scrivere, quali valutazioni restano aperte e chi conferma il primo accesso.",
+      "dilemmi": [
+        {
+          "id": "D11",
+          "obiettivo": "Far emergere i cambiamenti riferiti dall’adolescente",
+          "origine_scenario": "Simulazione basata sulle fonti del notebook",
+          "dominio": "Voce dell’adolescente, udito e transizione",
+          "output_atteso": "D11-A",
+          "ragionamento": "La riduzione di energia e funzione può emergere in ambienti diversi. Una domanda sulle attività concrete fa emergere un cambiamento che il familiare può non osservare.",
+          "fonti": [
+            "P5:Limitazioni funzionali e qualità di vita",
+            "A1:Funzione e fatica"
+          ],
+          "azione_red_flag": null,
+          "elementi_motivazione": []
+        },
+        {
+          "id": "D12",
+          "obiettivo": "Intercettare un nuovo disturbo uditivo",
+          "origine_scenario": "Simulazione basata sulle fonti del notebook",
+          "dominio": "Voce dell’adolescente, udito e transizione",
+          "output_atteso": "D12-B",
+          "ragionamento": "L’ipoacusia è descritta nell’XLH anche a partire dall’adolescenza. Una difficoltà uditiva nuova merita una valutazione specifica, con verifica della sua origine.",
+          "fonti": [
+            "P4:Manifestazioni otologiche",
+            "P5:Manifestazioni pediatriche e adulte"
+          ],
+          "azione_red_flag": "Approfondisci la difficoltà uditiva nuova con una valutazione dedicata.",
+          "elementi_motivazione": []
+        },
+        {
+          "id": "D13",
+          "obiettivo": "Trasferire l’anamnesi utile",
+          "origine_scenario": "Simulazione basata sulle fonti del notebook",
+          "dominio": "Voce dell’adolescente, udito e transizione",
+          "output_atteso": "D13-B",
+          "ragionamento": "Interventi, complicanze e valutazioni in corso aiutano il servizio dell’adulto a riconoscere gli esiti e a seguire eventuali nuovi segnali. È un’applicazione al caso della continuità tra servizi.",
+          "fonti": [
+            "P2:Gestione multidisciplinare",
+            "P5:Manifestazioni lungo il ciclo di vita",
+            "T1:Transition of care"
+          ],
+          "azione_red_flag": null,
+          "elementi_motivazione": []
+        },
+        {
+          "id": "D14",
+          "obiettivo": "Preparare un ricontatto utilizzabile",
+          "origine_scenario": "Simulazione basata sulle fonti del notebook",
+          "dominio": "Voce dell’adolescente, udito e transizione",
+          "output_atteso": "D14-A",
+          "ragionamento": "Far descrivere a Samuele il passaggio consente di verificare che abbia capito come ricontattare il team. Il coinvolgimento della famiglia rimane possibile.",
+          "fonti": [
+            "T1:Discontinuità nella transizione",
+            "P5:Follow-up lungo il ciclo di vita"
+          ],
+          "azione_red_flag": null,
+          "elementi_motivazione": []
+        },
+        {
+          "id": "D15",
+          "obiettivo": "Chiudere il passaggio di responsabilità",
+          "origine_scenario": "Simulazione basata sulle fonti del notebook",
+          "dominio": "Voce dell’adolescente, udito e transizione",
+          "output_atteso": "D15-B",
+          "ragionamento": "Una presa in carico confermata rende visibile chi segue gli aspetti ancora aperti. Nel materiale del notebook la mancanza di coordinamento è associata al rischio di discontinuità.",
+          "fonti": [
+            "T1:Transition of care e rischio di perdita del paziente",
+            "P5:Follow-up"
+          ],
+          "azione_red_flag": "Conferma quando e da chi viene preso in carico l’adolescente.",
+          "elementi_motivazione": [
+            "Referente clinico esplicito e visita confermata",
+            "Responsabilità trasferita anche per la valutazione aperta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "focus_referto": "Peggioramento funzionale, frattura e rivalutazione",
+      "recupero": "Ricostruisci il primo segnale utile, riporta fedelmente il referto e verifica chi riceve il decorso complessivo.",
+      "dilemmi": [
+        {
+          "id": "D16",
+          "obiettivo": "Riconoscere il peggioramento",
+          "origine_scenario": "Adattamento della risposta assistenziale",
+          "dominio": "riconoscimento",
+          "output_atteso": "D16-B",
+          "ragionamento": "La simultanea variazione di dolore, rigidità e fatica dopo il passaggio merita una rivalutazione. Un diario può integrarla.",
+          "fonti": [
+            "S1:4",
+            "A1:SINTOMI OSTEOARTICOLARI e FOLLOW-UP"
+          ],
+          "azione_red_flag": "Anticipa la rivalutazione quando sintomi e funzione peggiorano.",
+          "elementi_motivazione": []
+        },
+        {
+          "id": "D17",
+          "obiettivo": "Riconoscere una possibile lesione",
+          "origine_scenario": "Integrazione narrativa del dolore focale e del carico",
+          "dominio": "lesione",
+          "output_atteso": "D17-A",
+          "ragionamento": "Nel contesto illustrato, focalità e difficoltà di carico meritano una valutazione per lesione ossea anche dopo un trauma di modesta entità.",
+          "fonti": [
+            "S1:4",
+            "A1:SINTOMI OSTEOARTICOLARI",
+            "A2:04"
+          ],
+          "azione_red_flag": "Considera una frattura con un nuovo dolore focale dopo un trauma a bassa energia.",
+          "elementi_motivazione": [
+            "Trauma a bassa energia nel contesto della XLH",
+            "Dolore focale nuovo e difficoltà al carico"
+          ]
+        },
+        {
+          "id": "D18",
+          "obiettivo": "Leggere il dato radiologico",
+          "origine_scenario": "Dato del caso con decisione didattica",
+          "dominio": "lesione",
+          "output_atteso": "D18-A",
+          "ragionamento": "La rima documenta la frattura nel referto del caso. Riportare solo l’edema cambia l’informazione che arriva allo specialista.",
+          "fonti": [
+            "S1:4"
+          ],
+          "azione_red_flag": null,
+          "elementi_motivazione": []
+        },
+        {
+          "id": "D19",
+          "obiettivo": "Interpretare la perdita funzionale",
+          "origine_scenario": "Dato del caso con decisione didattica",
+          "dominio": "monitoraggio",
+          "output_atteso": "D19-A",
+          "ragionamento": "Le due variazioni documentano un peggioramento nel caso. I dati biochimici aggiungono contesto senza rendere superflua la misura della funzione.",
+          "fonti": [
+            "S1:5–6",
+            "A1:DOLORE e FUNZIONALITÀ FISICA"
+          ],
+          "azione_red_flag": null,
+          "elementi_motivazione": []
+        },
+        {
+          "id": "D20",
+          "obiettivo": "Responsabilità specialistica",
+          "origine_scenario": "Adattamento decisionale",
+          "dominio": "continuita",
+          "output_atteso": "D20-B",
+          "ragionamento": "Il centro integra lesione, andamento, risultati precedenti e requisiti applicabili. Il caso descrive una ripresa specialistica senza fornire una regola prescrittiva generale.",
+          "fonti": [
+            "S1:3–6",
+            "A1:FOLLOW-UP"
+          ],
+          "azione_red_flag": "Richiedi al centro dell’adulto una decisione sui dati clinici attuali.",
+          "elementi_motivazione": []
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "focus_referto": "Dolore focale, rene, sintomi neurologici e funzione",
+      "recupero": "Per ogni nuovo problema identifica una valutazione appropriata e chi ne coordina il seguito.",
+      "dilemmi": [
+        {
+          "id": "D21",
+          "obiettivo": "Distinguere un nuovo dolore dall’artrosi nota",
+          "origine_scenario": "Simulazione basata sulle fonti per l’adulto",
+          "dominio": "Dolore focale, rene, sintomi neurologici e funzione",
+          "output_atteso": "D21-B",
+          "ragionamento": "Il dolore osteoarticolare nell’XLH ha più cause. Una sede nuova e focale giustifica una valutazione specifica anche in un paziente con artrosi documentata.",
+          "fonti": [
+            "A1:Sintomi osteoarticolari",
+            "A2:Osteomalacia e pseudofratture"
+          ],
+          "azione_red_flag": "Valuta separatamente il nuovo dolore focale rispetto all’artrosi nota.",
+          "elementi_motivazione": []
+        },
+        {
+          "id": "D22",
+          "obiettivo": "Inquadrare la nefrocalcinosi",
+          "origine_scenario": "Simulazione basata sulle fonti per l’adulto",
+          "dominio": "Dolore focale, rene, sintomi neurologici e funzione",
+          "output_atteso": "D22-A",
+          "ragionamento": "Il reperto è pertinente al monitoraggio renale e la terapia convenzionale precedente fa parte del contesto. I dati disponibili non stabiliscono automaticamente la causa nel singolo caso.",
+          "fonti": [
+            "A1:Monitoraggio dei valori biochimici",
+            "A2:Rene e complicanze della terapia convenzionale"
+          ],
+          "azione_red_flag": null,
+          "elementi_motivazione": []
+        },
+        {
+          "id": "D23",
+          "obiettivo": "Riconoscere un nuovo segno neurologico",
+          "origine_scenario": "Simulazione basata sulle fonti per l’adulto",
+          "dominio": "Dolore focale, rene, sintomi neurologici e funzione",
+          "output_atteso": "D23-B",
+          "ragionamento": "Nuova debolezza e disturbi sensitivi meritano una valutazione neurologica mirata. Una misura globale del cammino può quantificare la funzione ma non inquadra da sola il nuovo deficit.",
+          "fonti": [
+            "A2:Coinvolgimento assiale e sintomi neurologici",
+            "A1:Follow-up"
+          ],
+          "azione_red_flag": "Dai peso a nuova debolezza e disturbi sensitivi anche in presenza di rigidità cronica.",
+          "elementi_motivazione": [
+            "Nuova debolezza con disturbi sensitivi",
+            "Distinzione dalla limitazione motoria cronica"
+          ]
+        },
+        {
+          "id": "D24",
+          "obiettivo": "Misurare l’impatto del cambiamento",
+          "origine_scenario": "Simulazione basata sulle fonti per l’adulto",
+          "dominio": "Dolore focale, rene, sintomi neurologici e funzione",
+          "output_atteso": "D24-A",
+          "ragionamento": "Dolore, mobilità e attività quotidiane sono dimensioni autonome del carico nell’adulto. Misure comparabili completano i risultati metabolici.",
+          "fonti": [
+            "A1:Dolore e funzionalità fisica",
+            "A2:Qualità di vita e carico"
+          ],
+          "azione_red_flag": null,
+          "elementi_motivazione": []
+        },
+        {
+          "id": "D25",
+          "obiettivo": "Coordinare il follow-up dell’adulto",
+          "origine_scenario": "Simulazione basata sulle fonti per l’adulto",
+          "dominio": "Dolore focale, rene, sintomi neurologici e funzione",
+          "output_atteso": "D25-B",
+          "ragionamento": "La presa in carico multidisciplinare dell’XLH richiede riferimenti e scambio di informazioni. Il piano rende esplicito chi rilegge il quadro complessivo e segue il decorso.",
+          "fonti": [
+            "A1:Raccomandazioni per il follow-up",
+            "A2:Messaggi finali"
+          ],
+          "azione_red_flag": null,
+          "elementi_motivazione": []
+        }
+      ]
+    }
+  ]
+}

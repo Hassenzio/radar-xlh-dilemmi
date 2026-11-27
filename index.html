@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="it-IT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>RADAR XLH — Dilemmi illustrati</title>
+  <meta name="description" content="Gioco educativo interattivo: riconosci i segnali dell'ipofosfatemia X-linked (XLH) attraverso dilemmi illustrati." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="ui.css" />
+</head>
+<body>
+  <!-- Sfondo decorativo -->
+  <div class="bg-aurora" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <span class="grid-overlay"></span>
+  </div>
+
+  <div id="app" class="app" data-view="loading">
+
+    <!-- Loader -->
+    <section id="view-loading" class="view view--center" aria-label="Caricamento">
+      <div class="loader">
+        <div class="loader-ring"></div>
+        <div class="loader-ring loader-ring--2"></div>
+        <div class="loader-core">XLH</div>
+      </div>
+      <p class="loader-text">Caricamento dei dilemmi…</p>
+    </section>
+
+    <!-- Home / selezione manche -->
+    <section id="view-home" class="view" hidden aria-label="Selezione manche">
+      <header class="hero">
+        <div class="hero-brand">
+          <img src="assets/logo.png" alt="Logo RADAR XLH" class="hero-logo" />
+          <div class="hero-brand-text">
+            <h1 class="hero-title">
+              RADAR <span class="grad">XLH</span>
+            </h1>
+            <p class="hero-subtitle">Rete di Apprendimento, Dialogo, Accoglienza e Relazione</p>
+          </div>
+        </div>
+        <div class="hero-badge">
+          <span class="hero-dot"></span>
+          Gioco educativo · 5 casi clinici
+        </div>
+        <p class="hero-sub">Dilemmi illustrati. Riconosci i segnali, scegli la condotta, costruisci il sospetto di ipofosfatemia X-linked.</p>
+        <div class="hero-progress" id="home-progress"></div>
+      </header>
+
+      <div class="manche-grid" id="manche-grid"><!-- card generate via JS --></div>
+
+      <footer class="home-foot">
+        <button id="btn-reset" class="btn btn--ghost btn--sm" type="button">Azzera progressi</button>
+      </footer>
+    </section>
+
+    <!-- Gioco: flusso a step, viewport fisso, nessuno scroll -->
+    <section id="view-play" class="view" hidden aria-label="Dilemma in corso">
+      <!-- Status Bar (in-flow, sempre visibile in cima) -->
+      <header class="play-status" aria-label="Stato partita">
+        <div class="play-status-brand">
+          <img src="assets/logo.png" alt="" aria-hidden="true" />
+          <span>RADAR XLH</span>
+        </div>
+        <div class="play-status-item primary">
+          <span class="play-status-label" aria-hidden="true">⏱</span>
+          <span class="play-status-value" id="status-time">0:00</span>
+        </div>
+        <div class="play-status-item primary">
+          <span class="play-status-label" aria-hidden="true">★</span>
+          <span class="play-status-value" id="status-score">0<span>/5</span></span>
+        </div>
+        <div class="play-status-item">
+          <span class="play-status-label" aria-hidden="true">⚡</span>
+          <span class="play-status-value good" id="status-speed">—</span>
+        </div>
+        <div class="play-status-item">
+          <span class="play-status-label" aria-hidden="true">📋</span>
+          <span class="play-status-value" id="status-progress">1 / 5</span>
+        </div>
+      </header>
+
+      <header class="play-top">
+        <button id="btn-exit" class="btn btn--icon" type="button" aria-label="Torna alla selezione">←</button>
+        <div class="play-top-mid">
+          <div class="play-brand">
+            <img src="assets/logo.png" alt="Logo RADAR XLH" class="play-logo" />
+            <div>
+              <div class="play-kicker" id="play-kicker"></div>
+              <div class="play-title" id="play-title"></div>
+            </div>
+          </div>
+        </div>
+        <div class="play-score" id="play-score" title="Punteggio parziale">0<span>/5</span></div>
+      </header>
+
+      <div class="stepper" id="stepper" aria-label="Avanzamento"></div>
+
+      <!-- Stage fisso: contiene gli step senza scroll -->
+      <main class="stage" id="stage">
+
+        <!-- STEP 1 · INPUT -->
+        <div class="step-panel step-panel--input" id="step-input">
+          <div class="patient-chip" id="patient-chip"></div>
+
+          <figure class="scene scene--input" id="input-scene">
+            <img id="img-input" alt="" loading="eager" />
+            <figcaption class="scene-label">Input</figcaption>
+            <!-- Fumetto con il testo dell'input, rivelato su click -->
+            <div class="comic-bubble comic-bubble--input" id="input-bubble" hidden>
+              <p class="comic-text" id="input-text"></p>
+            </div>
+          </figure>
+
+          <div class="data-row" id="input-dati" hidden></div>
+
+          <div class="step-actions">
+            <button id="btn-leggi" class="btn btn--primary" type="button">Leggi</button>
+            <button id="btn-reveal" class="btn btn--ghost" type="button" disabled>Rivela le scelte →</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 · OUTPUT -->
+        <div class="step-panel step-panel--output" id="step-output" hidden>
+          <div class="choices-head">
+            <h3>Quale condotta scegli?</h3>
+            <button id="btn-back-input" class="btn btn--ghost btn--sm" type="button">← Rivedi input</button>
+          </div>
+
+          <div class="choices" id="choices"><!-- card generate via JS --></div>
+
+          <div class="confirm-bar">
+            <button id="btn-confirm" class="btn btn--primary" type="button" disabled>Conferma scelta</button>
+          </div>
+        </div>
+
+        <!-- Motivazione (overlay dopo la conferma, senza scroll) -->
+        <section id="motivazione" class="motivazione glass" hidden>
+          <div class="motiv-head">
+            <h3 id="motiv-domanda"></h3>
+          </div>
+          <textarea id="motiv-text" maxlength="300" rows="3" placeholder="Scrivi la tua motivazione…"></textarea>
+          <div class="motiv-foot">
+            <span id="motiv-count">0 / 300</span>
+            <button id="btn-next" class="btn btn--primary" type="button">Avanti →</button>
+          </div>
+        </section>
+
+      </main>
+    </section>
+
+    <!-- Referto finale -->
+    <section id="view-report" class="view" hidden aria-label="Referto finale">
+      <header class="report-hero">
+        <div class="report-brand">
+          <img src="assets/logo.png" alt="Logo RADAR XLH" class="report-logo" />
+          <div>
+            <div class="report-kicker">Referto della manche</div>
+            <h1 class="report-level" id="report-level"></h1>
+          </div>
+        </div>
+        <div class="report-score" id="report-score"></div>
+        <p class="report-level-text" id="report-level-text"></p>
+      </header>
+
+      <div class="report-grid">
+        <div class="glass report-card report-card--focus">
+          <h3>Focus del referto</h3>
+          <p id="report-focus"></p>
+          <h3>Recupero</h3>
+          <p id="report-recupero"></p>
+        </div>
+
+        <div class="glass report-card">
+          <h3>Metriche</h3>
+          <div class="metrics" id="report-metrics"></div>
+        </div>
+
+        <div class="glass report-card">
+          <h3>Red flag mancate</h3>
+          <ul class="flag-list" id="report-flags"></ul>
+        </div>
+
+        <div class="glass report-card">
+          <h3>Decisioni motivate</h3>
+          <ul class="motiv-list" id="report-motiv"></ul>
+        </div>
+
+        <div class="glass report-card report-card--wide">
+          <h3>Riepilogo scelte</h3>
+          <div class="review" id="report-review"></div>
+        </div>
+      </div>
+
+      <div class="report-actions">
+        <button id="btn-retry" class="btn btn--primary" type="button">↻ Ripeti manche</button>
+        <button id="btn-home" class="btn btn--ghost" type="button">Scegli un altro caso</button>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="app-footer" role="contentinfo">
+    <div class="footer-content">
+      <span>RADAR XLH</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="fatal" class="fatal" hidden role="alert"></div>
+
+  <script src="data.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
